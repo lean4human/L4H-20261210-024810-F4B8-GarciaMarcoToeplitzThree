@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024810-F4B8-GarciaMarcoToeplitzThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $A\\in\\mathbb{C}^{3\\times 3}$, let $\\operatorname{Toep}(A)$ be the least positive $k$ such that $A=T_1\\cdots T_k$ for complex $3\\times 3$ Toeplitz matrices $T_1,\\ldots,T_k$. Is $\\operatorname{Toep}_3=\\max_{A\\in\\mathbb{C}^{3\\times 3}}\\operatorname{Toep}(A)$ equal to $3$, as predicted by Conjecture 5.3 at $n=3$? Equivalently, does every such matrix admit a decomposition with at most three factors, with some matrix requiring at least three?",
+          "title": "Maximum Toeplitz factorization length for complex 3 × 3 matrices",
+          "value": "The case $n=3$ determines the sharp worst-case factor count in the first size beyond the one- and two-dimensional cases."
+        },
+        "zh": {
+          "statement": "对 $A\\in\\mathbb{C}^{3\\times 3}$，令 $\\operatorname{Toep}(A)$ 为使 $A=T_1\\cdots T_k$ 成立的最小正整数 $k$，其中 $T_1,\\ldots,T_k$ 都是复数三阶 Toeplitz 矩阵。猜想 5.3 的 $n=3$ 情形断言 $\\operatorname{Toep}_3=\\max_{A\\in\\mathbb{C}^{3\\times 3}}\\operatorname{Toep}(A)=3$，这个断言是否成立？等价地，每个这样的矩阵是否都至多需要三个因子，且至少有一个矩阵需要三个因子？",
+          "title": "复数三阶矩阵的最大 Toeplitz 分解长度",
+          "value": "$n=3$ 情形确定了一阶和二阶之后首个矩阵阶数的最坏情形所需的最少因子数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ignacio García-Marco",
+          "Irene Márquez-Corbella",
+          "Daniel Seco"
+        ],
+        "locator": "PDF and printed p. 17, §5.3, Conjecture 5.3 specialized to n = 3.",
+        "path": "README.md",
+        "prior_credit": "García-Marco, Márquez-Corbella, and Seco posed Conjecture 5.3. Their Theorem 3.2 gives matrices requiring three factors, including diag(1,2,3), and their Theorem 4.6 gives a uniform four-factor upper bound in size three. The cited TrureTuring theorem proves the sharp three-factor maximum over all complex matrices of size three.",
+        "revision": "0aa84609edda46a381dc273c21a3f5f4e760b848",
+        "sha256": "0b7d99a6984bbfcada9fa23461259786b7f7860b3ad1a477977a6c9f1f7a93ae"
+      },
+      "state": "preparing",
+      "target_digest": "ea999d9095ca3e499d337737ab2b45fd11650220c23f4f507517498cc61fce82"
+    }
+  }
 }
