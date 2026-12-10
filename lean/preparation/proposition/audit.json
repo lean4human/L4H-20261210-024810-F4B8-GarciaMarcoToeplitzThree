@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices 0 and 1 are the only rows and columns whose successors remain below 3. The Fin bounds make the index 2 boundary explicit and prevent an out-of-range successor.",
+      "clause": "toeplitz-definition-and-domain",
+      "conclusion": "The equality in the Lean predicate is the adjacent-diagonal equality of equation (1). Iterating that equality makes each diagonal constant, with no determinant or rank constraint.",
+      "definitions": "The source equation Mi,j = Mi+1,j+1 is represented by isOrdinaryToeplitz on a Matrix (Fin 3) (Fin 3) ℂ. The witness indices are constructed at successor values under the supplied bounds.",
+      "dependencies": "Fin 3 models the row and column index sets. Incremented indices require proofs that the successors are below three, reproducing the range from equation (1).",
+      "hypotheses": "The source uses complex n by n matrices and ordinary same-size Toeplitz factors. The target fixes the complex scalar field and dimension three for every factor and input matrix.",
+      "nonvacuity": "Each index may be 0 or 1 before incrementing, so there are four pairs to check. The zero and identity matrices satisfy all four equalities.",
+      "quantifiers": "The source quantifies every adjacent row and column index up to n−1. For n=3 the Lean Fin 3 quantifiers plus hi and hj range exactly over the two valid adjacent positions, with no extra index cases.",
+      "scope_and_credit": "The clause is attributed to the paper’s equation (1) and definition of ordinary Toeplitz matrices. The formal encoding is the frozen target contribution, while the mathematical source credit remains with the three named authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard 0 < k rules out an empty product, and the Fin k family supports k=1, k=2, or k=3. The matrix product order is fixed by List.ofFn rather than left unspecified.",
+      "clause": "positive-ordered-decomposition",
+      "conclusion": "The existential decomposition predicate is the condition minimized by Toep(A). The universal conjunct in wishpool_target_prop bounds its length by three for every A, preserving the source direction.",
+      "definitions": "hasToeplitzDecomposition combines positivity, a family of factors, the Toeplitz predicate for every factor, and the equality A = (List.ofFn F).prod. The list follows increasing factor indices.",
+      "dependencies": "The definition uses List.ofFn and matrix multiplication from Mathlib. The cited upstream theorem supplies the matching HasToeplitzDecomposition and minimal-length facts used by Solution.lean.",
+      "hypotheses": "All factors are complex 3 by 3 matrices, exactly as the input. Singular factors remain allowed because neither the source nor the target adds a determinant or rank hypothesis.",
+      "nonvacuity": "Theorem 1.1 supplies finite positive lengths in every fixed size. In dimension three Theorem 4.6 gives a uniform bound of four, and the zero matrix itself is Toeplitz with length one.",
+      "quantifiers": "The source takes the least positive integer factor length and quantifies an ordered finite list of factors. Lean quantifies k as a natural number with 0 < k and uses F : Fin k → Mat3 in index order.",
+      "scope_and_credit": "The paper’s introduction defines the ordered decomposition and its minimum. Proposition 3.1 explicitly uses positive lengths. The reviewed Lean definition encodes the admissible lengths over which the minimum is taken.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bound permits k below three when a matrix allows it, while the witness implication excludes k=1 and k=2 for the selected matrix. Equality follows from the two directions without requiring a named witness in the target.",
+      "clause": "dimension-three-conjecture-and-witness",
+      "conclusion": "The two conjuncts jointly force the sharp maximum to equal 3. The supplied upstream sharp_factor_count first conjunct is the fixed declaration answering exactly this range maximum.",
+      "definitions": "At n = 3 the ceiling formula evaluates to three. For each matrix the least admissible positive length is at most three, and the witness for the second conjunct has that least length at least three.",
+      "dependencies": "The definition of Toep_n in §1 identifies the maximum being asserted. Theorem 3.2 provides a lower-bound witness and Theorem 4.6 gives the prior upper bound of four. The Lean target requires both sharp inequalities as a conjunction.",
+      "hypotheses": "No hypotheses beyond the complex 3 by 3 carrier and positive ordinary Toeplitz factorization are added. The target includes zero and singular matrices as stated in the frozen assumptions.",
+      "nonvacuity": "Theorem 3.2 gives diag(1,2,3) with minimum length three. Independently, within the target the upper-bound conjunct guarantees a positive decomposition for the witness required by the lower-bound conjunct.",
+      "quantifiers": "Conjecture 5.3 quantifies n>1 and asserts the maximum value formula. The target fixes n=3, universally quantifies every complex 3 by 3 A for the upper bound, and existentially quantifies a witness for the lower bound.",
+      "scope_and_credit": "The source clause is the authors’ Conjecture 5.3 at page 17 and is registered as an open question. The fixed TrureTuring declaration is credited as a prior solution and does not change the original proposition’s source or authorship.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20a5412914091addf591593046cdfb63d7a78625df5fd36fc77c2bfa960fa427",
+  "repository": "lean4human/L4H-20261210-024810-F4B8-GarciaMarcoToeplitzThree",
+  "reviewer_operation": "site-review-trJ8xwv2gFQ-nbgTJ3tT687YATRO7Jd-Ra6tNYWVMZk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the ordinary Toeplitz condition, the complex dimension-three domain, and the least positive length of an ordered product of same-size factors. Equation (1), the definition of Toep in §1, and Proposition 3.1 establish these conventions in the paper. The two target conjuncts give the universal upper bound and an attained lower bound, which together express the n = 3 case of Conjecture 5.3. The domain includes zero and all singular matrices.",
+  "source_digest": "0b7d99a6984bbfcada9fa23461259786b7f7860b3ad1a477977a6c9f1f7a93ae",
+  "target_id": "proposition"
+}

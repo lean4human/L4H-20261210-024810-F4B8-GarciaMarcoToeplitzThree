@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A matrix $T$ is Toeplitz if $T_{ij}=T_{i+1,j+1}$ for all $i,j\\in\\{1,2\\}$.",
+      "id": "toeplitz-definition-and-domain",
+      "lean_fragment": "abbrev GarciaMarcoToeplitzThree.Mat3 := Matrix (Fin 3) (Fin 3) ℂ\n\n/-- Equation (1) of arXiv:2506.16432v1 for complex matrices of size three. -/\ndef GarciaMarcoToeplitzThree.isOrdinaryToeplitz (T : GarciaMarcoToeplitzThree.Mat3) : Prop :=\n  ∀ (i j : Fin 3) (hi : i.val + 1 < 3) (hj : j.val + 1 < 3),\n    T i j = T ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $A\\in\\mathbb{C}^{3\\times 3}$, let $\\operatorname{Toep}(A)$ be the least positive $k$ such that $A=T_1\\cdots T_k$ for complex $3\\times 3$ Toeplitz matrices $T_1,\\ldots,T_k$.",
+      "id": "positive-ordered-decomposition",
+      "lean_fragment": "def GarciaMarcoToeplitzThree.hasToeplitzDecomposition\n    (A : GarciaMarcoToeplitzThree.Mat3) (k : ℕ) : Prop :=\n  0 < k ∧ ∃ F : Fin k → GarciaMarcoToeplitzThree.Mat3,\n    (∀ i, GarciaMarcoToeplitzThree.isOrdinaryToeplitz (F i)) ∧ A = (List.ofFn F).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\operatorname{Toep}_3=\\max_{A\\in\\mathbb{C}^{3\\times 3}}\\operatorname{Toep}(A)$ equal to $3$, as predicted by Conjecture 5.3 at $n=3$? Equivalently, does every such matrix admit a decomposition with at most three factors, with some matrix requiring at least three?",
+      "id": "dimension-three-conjecture-and-witness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ A : GarciaMarcoToeplitzThree.Mat3,\n    ∃ k : ℕ, k ≤ 3 ∧ GarciaMarcoToeplitzThree.hasToeplitzDecomposition A k) ∧\n  (∃ A : GarciaMarcoToeplitzThree.Mat3,\n    ∀ k : ℕ, GarciaMarcoToeplitzThree.hasToeplitzDecomposition A k → 3 ≤ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0aa84609edda46a381dc273c21a3f5f4e760b848",
+  "reading": {
+    "en": {
+      "contribution": "The fixed Lean target formalizes the exact positive-length ordered-factor definition for complex 3 by 3 matrices. Its two conjuncts state that every matrix has a decomposition of length at most three and that one matrix cannot have a shorter positive decomposition.",
+      "credit": "The open question is attributed to García-Marco, Márquez-Corbella, and Seco at their Conjecture 5.3. The supplied TrureTuring declaration is credited separately as the prior formal result proving the sharp three-factor statement.",
+      "motivation": "Theorem 4.6 bounds the maximum Toeplitz number of a complex three by three matrix between three and four. The dimension-three case of Conjecture 5.3 asks for the exact value, which combines a uniform upper bound and a witness attaining it.",
+      "statement": "For $A\\in\\mathbb{C}^{3\\times 3}$, let $\\operatorname{Toep}(A)$ be the least positive $k$ such that $A=T_1\\cdots T_k$ for complex $3\\times 3$ Toeplitz matrices $T_1,\\ldots,T_k$. Is $\\operatorname{Toep}_3=\\max_{A\\in\\mathbb{C}^{3\\times 3}}\\operatorname{Toep}(A)$ equal to $3$, as predicted by Conjecture 5.3 at $n=3$? Equivalently, does every such matrix admit a decomposition with at most three factors, with some matrix requiring at least three?",
+      "title": "Maximum Toeplitz factorization length for complex 3 × 3 matrices"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标准确表达正长度的有序 Toeplitz 因子分解。两个合取项分别断言每个矩阵都有不超过三个因子的分解，以及存在任何分解长度都至少为三的矩阵。",
+      "credit": "题面沿用 García-Marco、Márquez-Corbella 与 Seco 在猜想 5.3 中提出的开放问题。固定的 TrureTuring 声明作为独立的既有形式化结果引用，归功于其声明及固定提交。",
+      "motivation": "原文把三阶矩阵的最大 Toeplitz 数界定在三和四之间，并在猜想 5.3 中提出精确值为三。确定这一值需要对所有复数三阶矩阵给出统一上界，并找到达到该界的矩阵。",
+      "statement": "对 $A\\in\\mathbb{C}^{3\\times 3}$，令 $\\operatorname{Toep}(A)$ 为使 $A=T_1\\cdots T_k$ 成立的最小正整数 $k$，其中 $T_1,\\ldots,T_k$ 都是复数三阶 Toeplitz 矩阵。猜想 5.3 的 $n=3$ 情形断言 $\\operatorname{Toep}_3=\\max_{A\\in\\mathbb{C}^{3\\times 3}}\\operatorname{Toep}(A)=3$，这个断言是否成立？等价地，每个这样的矩阵是否都至多需要三个因子，且至少有一个矩阵需要三个因子？",
+      "title": "复数三阶矩阵的最大 Toeplitz 分解长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024810-F4B8-GarciaMarcoToeplitzThree",
+  "review_scope": {
+    "boundary_cases": "The positive natural-number guard excludes an empty product. The universal conjunct includes zero and singular matrices, while the witness conjunct rules out every shorter positive factorization and therefore covers the exact lower-bound boundary.",
+    "correspondence": {
+      "conclusion": "The first conjunct gives a decomposition length k ≤ 3 for every matrix. The second supplies a matrix for which every admissible decomposition has 3 ≤ k, so together they express the sharp maximum equal to three.",
+      "correspondence": "The decoded English and Chinese statements use the same mathematical objects and relations. The Lean definitions preserve the source domain, adjacent-diagonal condition, positive length, ordered product, universal bound, and attained lower bound.",
+      "definitions": "The Lean carrier is Matrix (Fin 3) (Fin 3) ℂ. The Toeplitz predicate quantifies the two valid adjacent diagonal indices, matching i,j in {1,2} after zero-based Fin indexing.",
+      "hypotheses": "Every factor has the same 3 by 3 complex carrier, the product is ordered by Fin k and List.ofFn, and 0 < k enforces the source definition of a positive factorization length.",
+      "reviewer": "site-review-trJ8xwv2gFQ-nbgTJ3tT687YATRO7Jd-Ra6tNYWVMZk",
+      "scope": "The proposition specializes Conjecture 5.3 to n = 3 on all complex matrices. Conjecture 5.3 for n ≥ 4, separate extrema on restricted ranks, and Conjectures 5.1 and 5.2 have their own source coordinates.",
+      "source_statement": "The paper defines Toep(M) as the minimal number of same-size ordinary Toeplitz factors and Toep_n as the maximum over complex n by n matrices, then states Conjecture 5.3. At n=3 the displayed value is three."
+    },
+    "dependencies": "The target imports Mathlib and defines its carrier and decomposition locally. The solution refers to the all-matrices conjunct of the TrureTuring declaration at the pinned revision, with verification scheduled in topic CI.",
+    "domains": "The source and target use complex 3 by 3 matrices, with all matrices including singular and zero cases in scope. Toeplitz factors are ordinary same-size matrices, and no invertibility assumption is introduced.",
+    "nonvacuity": "The universal upper-bound conjunct guarantees the witness a positive decomposition. Theorem 3.2 exhibits diag(1,2,3) as a concrete matrix with minimum length three.",
+    "preparer": "site-publication-0aa84609edda46a381dc273c21a3f5f4e760b848",
+    "reviewer": "site-review-trJ8xwv2gFQ-nbgTJ3tT687YATRO7Jd-Ra6tNYWVMZk",
+    "source_sha256": "0b7d99a6984bbfcada9fa23461259786b7f7860b3ad1a477977a6c9f1f7a93ae",
+    "target_digest": "ea999d9095ca3e499d337737ab2b45fd11650220c23f4f507517498cc61fce82"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ignacio García-Marco",
+      "Irene Márquez-Corbella",
+      "Daniel Seco"
+    ],
+    "locator": "PDF and printed p. 17, §5.3, Conjecture 5.3 specialized to n = 3.",
+    "path": "README.md",
+    "prior_credit": "García-Marco, Márquez-Corbella, and Seco posed Conjecture 5.3. Their Theorem 3.2 gives matrices requiring three factors, including diag(1,2,3), and their Theorem 4.6 gives a uniform four-factor upper bound in size three. The cited TrureTuring theorem proves the sharp three-factor maximum over all complex matrices of size three.",
+    "revision": "0aa84609edda46a381dc273c21a3f5f4e760b848",
+    "sha256": "0b7d99a6984bbfcada9fa23461259786b7f7860b3ad1a477977a6c9f1f7a93ae"
+  },
+  "source_digest": "0b7d99a6984bbfcada9fa23461259786b7f7860b3ad1a477977a6c9f1f7a93ae",
+  "sources": {
+    "README.md": {
+      "sha256": "0b7d99a6984bbfcada9fa23461259786b7f7860b3ad1a477977a6c9f1f7a93ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev GarciaMarcoToeplitzThree.Mat3 := Matrix (Fin 3) (Fin 3) ℂ\n\n/-- Equation (1) of arXiv:2506.16432v1 for complex matrices of size three. -/\ndef GarciaMarcoToeplitzThree.isOrdinaryToeplitz (T : GarciaMarcoToeplitzThree.Mat3) : Prop :=\n  ∀ (i j : Fin 3) (hi : i.val + 1 < 3) (hj : j.val + 1 < 3),\n    T i j = T ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩\n\n/-- The factors are ordered by their indices and the length is positive. -/\ndef GarciaMarcoToeplitzThree.hasToeplitzDecomposition\n    (A : GarciaMarcoToeplitzThree.Mat3) (k : ℕ) : Prop :=\n  0 < k ∧ ∃ F : Fin k → GarciaMarcoToeplitzThree.Mat3,\n    (∀ i, GarciaMarcoToeplitzThree.isOrdinaryToeplitz (F i)) ∧ A = (List.ofFn F).prod\n\n/-- Conjecture 5.3 for size three. The uniform bound is attained. -/\ndef wishpool_target_prop : Prop :=\n  (∀ A : GarciaMarcoToeplitzThree.Mat3,\n    ∃ k : ℕ, k ≤ 3 ∧ GarciaMarcoToeplitzThree.hasToeplitzDecomposition A k) ∧\n  (∃ A : GarciaMarcoToeplitzThree.Mat3,\n    ∀ k : ℕ, GarciaMarcoToeplitzThree.hasToeplitzDecomposition A k → 3 ≤ k)\n",
+    "state": "preparing",
+    "target_digest": "ea999d9095ca3e499d337737ab2b45fd11650220c23f4f507517498cc61fce82"
+  },
+  "target_id": "proposition"
+}
