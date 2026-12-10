@@ -24,6 +24,30 @@
           "value": "$n=3$ 情形确定了一阶和二阶之后首个矩阵阶数的最坏情形所需的最少因子数。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive natural-number guard excludes an empty product. The universal conjunct includes zero and singular matrices, while the witness conjunct rules out every shorter positive factorization and therefore covers the exact lower-bound boundary.",
+        "correspondence": {
+          "conclusion": "The first conjunct gives a decomposition length k ≤ 3 for every matrix. The second supplies a matrix for which every admissible decomposition has 3 ≤ k, so together they express the sharp maximum equal to three.",
+          "correspondence": "The decoded English and Chinese statements use the same mathematical objects and relations. The Lean definitions preserve the source domain, adjacent-diagonal condition, positive length, ordered product, universal bound, and attained lower bound.",
+          "definitions": "The Lean carrier is Matrix (Fin 3) (Fin 3) ℂ. The Toeplitz predicate quantifies the two valid adjacent diagonal indices, matching i,j in {1,2} after zero-based Fin indexing.",
+          "hypotheses": "Every factor has the same 3 by 3 complex carrier, the product is ordered by Fin k and List.ofFn, and 0 < k enforces the source definition of a positive factorization length.",
+          "reviewer": "site-review-trJ8xwv2gFQ-nbgTJ3tT687YATRO7Jd-Ra6tNYWVMZk",
+          "scope": "The proposition specializes Conjecture 5.3 to n = 3 on all complex matrices. Conjecture 5.3 for n ≥ 4, separate extrema on restricted ranks, and Conjectures 5.1 and 5.2 have their own source coordinates.",
+          "source_statement": "The paper defines Toep(M) as the minimal number of same-size ordinary Toeplitz factors and Toep_n as the maximum over complex n by n matrices, then states Conjecture 5.3. At n=3 the displayed value is three."
+        },
+        "dependencies": "The target imports Mathlib and defines its carrier and decomposition locally. The solution refers to the all-matrices conjunct of the TrureTuring declaration at the pinned revision, with verification scheduled in topic CI.",
+        "domains": "The source and target use complex 3 by 3 matrices, with all matrices including singular and zero cases in scope. Toeplitz factors are ordinary same-size matrices, and no invertibility assumption is introduced.",
+        "evidence": {
+          "audit_sha256": "e26787664f5536aeb879d01e492902626869a024c0c73091ed58334ed8269d98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20a5412914091addf591593046cdfb63d7a78625df5fd36fc77c2bfa960fa427"
+        },
+        "nonvacuity": "The universal upper-bound conjunct guarantees the witness a positive decomposition. Theorem 3.2 exhibits diag(1,2,3) as a concrete matrix with minimum length three.",
+        "preparer": "site-publication-0aa84609edda46a381dc273c21a3f5f4e760b848",
+        "reviewer": "site-review-trJ8xwv2gFQ-nbgTJ3tT687YATRO7Jd-Ra6tNYWVMZk",
+        "source_sha256": "0b7d99a6984bbfcada9fa23461259786b7f7860b3ad1a477977a6c9f1f7a93ae",
+        "target_digest": "ea999d9095ca3e499d337737ab2b45fd11650220c23f4f507517498cc61fce82"
+      },
       "source": {
         "authors": [
           "Ignacio García-Marco",
@@ -36,7 +60,7 @@
         "revision": "0aa84609edda46a381dc273c21a3f5f4e760b848",
         "sha256": "0b7d99a6984bbfcada9fa23461259786b7f7860b3ad1a477977a6c9f1f7a93ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea999d9095ca3e499d337737ab2b45fd11650220c23f4f507517498cc61fce82"
     }
   }
